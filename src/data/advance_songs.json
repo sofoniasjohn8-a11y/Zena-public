@@ -809,6 +809,47 @@
           ]
         }
       ]
+    },
+    {
+      "keny": "ሰላምታ",
+      "songs": [
+        {
+          "title": "አባታችን",
+          "stanzas": [],
+          "isBeginnerRef": true,
+          "refNote": "ይህ ዝማሬ በ ለጀማሪ ሰላምታ ምድብ ይገኛል።"
+        },
+        {
+          "title": "እስመ አንተ",
+          "stanzas": [],
+          "isBeginnerRef": true,
+          "refNote": "ይህ ዝማሬ በ ለጀማሪ ሰላምታ ምድብ ይገኛል።"
+        },
+        {
+          "title": "ሔደ መንኖ",
+          "stanzas": [],
+          "isBeginnerRef": true,
+          "refNote": "ይህ ዝማሬ በ ለጀማሪ ሰላምታ ምድብ ይገኛል።"
+        },
+        {
+          "title": "ዓለም ማረፊያ ናት",
+          "stanzas": [],
+          "isBeginnerRef": true,
+          "refNote": "ይህ ዝማሬ በ ለጀማሪ ሰላምታ ምድብ ይገኛል።"
+        },
+        {
+          "title": "ዋኔን",
+          "stanzas": [],
+          "isBeginnerRef": true,
+          "refNote": "ይህ ዝማሬ በ ለጀማሪ ሰላምታ ምድብ ይገኛል።"
+        },
+        {
+          "title": "ከቶ አይቀርም ሞቱ",
+          "stanzas": [],
+          "isBeginnerRef": true,
+          "refNote": "ይህ ዝማሬ በ ለጀማሪ ሰላምታ ምድብ ይገኛል።"
+        }
+      ]
     }
   ]
 }

@@ -16,10 +16,38 @@ const INSTRUMENT_IMAGES = {
 };
 
 const INSTRUMENTS = [
-  { name: 'በገና',  desc: 'ጥንታዊ ዋና ዜማ' },
-  { name: 'ክራር',  desc: 'ሕዝባዊ ዜማ' },
-  { name: 'ዋሽንት', desc: 'ንፋሳዊ ዜማ' },
-  { name: 'መሰንቆ', desc: 'ቀስቃሽ ዜማ' },
+  { name: 'በገና',  desc: 'ጥንታዊ መንፈሳዊ ዜማ' },
+  { name: 'ክራር',  desc: 'ሕዝባዊ ባህላዊ ዜማ' },
+  { name: 'ዋሽንት', desc: 'ንፋሳዊ ዜማ መሳሪያ' },
+  { name: 'መሰንቆ', desc: 'ቀስቃሽ ባህላዊ ዜማ' },
+];
+
+const INFO_ITEMS = [
+  {
+    icon: '🎵',
+    title: 'ስለ እኛ',
+    body: 'ዮዳሄ መንፈሳዊ የዜማ መሣሪያዎች ማሰልጠኛ (ዜና በገና) ባለፉት 8 ዓመታት በርካታ ተማሪዎችን በክብር አሰልጥነን አስመርቀናል። የዘመናት ታሪክና መንፈሳዊ እሴት ያላቸውን የዜማ መሣሪያዎች በጥራት፣ በጽናት እና በጥበብ ማስተማር የዘወተር ተግባራችን ነው።',
+  },
+  {
+    icon: '🏫',
+    title: 'አድራሻ',
+    body: 'በደብረ ማርቆስ፣ ጉዱ ካሳ 3ኛ ፎቅ የምንገኝ ሲሆን የምናሰለጥነውም የበገና፣ የመሰንቆ፣ የክራር እና የዋሽንት ስልጠናዎችን በጥበብ እናሰለጥናለን።',
+  },
+  {
+    icon: '🛒',
+    title: 'ሽያጭ',
+    body: 'ለውድ ደንበኞቻችን በቤተሰብ ዋጋ የዜማ መሳሪያዎችን — በገና፣ ክራር፣ መሰንቆ፣ ዋሽንት — ከኛ ይግዙ። ቦርሳም (አስተማማኝ የመሳሪያዎች መያዣ) እንሸጣለን።',
+  },
+  {
+    icon: '💻',
+    title: 'Online ስልጠና',
+    body: 'ጊዜዎትን ለመቆጠብ ካሰቡም የ Online ስልጠና እንሰጣለን። ከቤትዎ ሆነው ሙዚቃ ይማሩ።',
+  },
+  {
+    icon: '🏆',
+    title: 'ጥቅሞቻችን',
+    body: '• ብቁ መምህራን\n• ተቀባይነት ያለው ሰርተፊኬት\n• የተሟላ የስልጠና ክፍል\n• ልዩ ሽልማት',
+  },
 ];
 
 // Song counts from bundled data
@@ -47,10 +75,10 @@ export default function HomeScreen({ navigation }) {
       {/* ══ 2. STATS STRIP ══ */}
       <View style={styles.statsStrip}>
         {[
-          { label: 'ዝማሬዎች',    value: TOTAL_SONGS,      color: COLORS.primary     },
-          { label: 'ለጀማሪ',     value: BEGINNER_COUNT,   color: '#16A34A'           },
-          { label: 'ለአድቫንስ',   value: ADVANCE_COUNT,    color: '#D97706'           },
-          { label: 'መሳሪያዎች',  value: 4,                color: COLORS.textPrimary  },
+          { label: 'ዝማሬዎች',  value: TOTAL_SONGS,    color: COLORS.primary    },
+          { label: '8+ ዓመታት', value: '8+',           color: '#C9A84C'          },
+          { label: 'ለጀማሪ',   value: BEGINNER_COUNT, color: '#16A34A'          },
+          { label: 'ለአድቫንስ', value: ADVANCE_COUNT,  color: '#D97706'          },
         ].map((s, i) => (
           <React.Fragment key={i}>
             {i > 0 && <View style={styles.statsDivider} />}
@@ -66,12 +94,24 @@ export default function HomeScreen({ navigation }) {
 
       {/* ══ 3. ABOUT CARD ══ */}
       <View style={styles.aboutCard}>
-        <Text style={styles.aboutTitle}>ዜና በገና ምንድን ነው?</Text>
+        <Text style={styles.aboutTitle}>{'ዮዳሄ መንፈሳዊ የዜማ መሣሪያዎች ማሰልጠኛ እና መሸጫ'}</Text>
+        <Text style={styles.aboutSubtitle}>{'(ዜና በገና)'}</Text>
+        <View style={styles.aboutDivider} />
         <Text style={styles.aboutText}>
-          ዜና በገና — መንፈሳዊ የዜማ መሳሪያ ማሰልጠኛ ተቋም ሲሆን ለኢትዮጵያ ባህላዊ ሙዚቃ ተማሪዎች
-          የዝማሬ ቤተ-መጻሕፍት እና ትምህርታዊ ቁሳቁስ ይሰጣል።{'\n\n'}
-          ይህ መተግበሪያ ለተማሪዎች ዝማሬዎቻቸውን ያለ ኢንተርኔት እንዲያነቡ ተዘጋጅቷል።
+          {'ባለፉት 8 ዓመታት በርካታ ተማሪዎችን በክብር አሰልጥነን አስመርቀናል። የዘመናት ታሪክና መንፈሳዊ እሴት ያላቸውን የዜማ መሣሪያዎች በጥራት፣ በጽናት እና በጥበብ ማስተማር የዘወተር ተግባራችን ነው።'}
         </Text>
+        <View style={[styles.aboutDivider, { marginTop: 10 }]} />
+        {[
+          { icon: '📍', text: 'ደብረ ማርቆስ፣ ጉዱ ካሳ 3ኛ ፎቅ' },
+          { icon: '🎓', text: 'ብቁ መምህራን · ተቀባይነት ያለው ሰርተፊኬት' },
+          { icon: '🛒', text: 'በቤተሰብ ዋጋ መሳሪያዎች እና ቦርሳ ሽያጭ' },
+          { icon: '💻', text: 'Online ስልጠና ይገኛል' },
+        ].map((item, i) => (
+          <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 }}>
+            <Text style={{ fontSize: 16 }}>{item.icon}</Text>
+            <Text style={[styles.aboutText, { marginBottom: 0 }]}>{item.text}</Text>
+          </View>
+        ))}
       </View>
 
       {/* ══ 4. INSTRUMENT TILES ══ */}
@@ -138,8 +178,10 @@ const styles = StyleSheet.create({
     borderRadius: 14, borderWidth: 1, borderColor: COLORS.border,
     padding: 16, elevation: 1,
   },
-  aboutTitle: { fontSize: 18, fontWeight: 'bold', color: COLORS.textPrimary, marginBottom: 10, fontFamily: 'Nyala' },
-  aboutText:  { fontSize: 16, color: COLORS.textSecondary, lineHeight: 26, fontFamily: 'Nyala' },
+  aboutTitle:    { fontSize: 18, fontWeight: 'bold', color: COLORS.textPrimary, marginBottom: 4, fontFamily: 'Nyala' },
+  aboutSubtitle: { fontSize: 15, fontWeight: '700', color: COLORS.primary, marginBottom: 10, fontFamily: 'Nyala' },
+  aboutDivider:  { height: 1, backgroundColor: COLORS.border, marginBottom: 12 },
+  aboutText:     { fontSize: 16, color: COLORS.textSecondary, lineHeight: 30, fontFamily: 'Nyala' },
 
   // 4. Instrument section
   section:       {

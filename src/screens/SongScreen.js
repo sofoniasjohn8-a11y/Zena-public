@@ -43,13 +43,15 @@ function buildSongs() {
         `[ቁ. ${st.number}]\n${(st.lines ?? []).join('\n')}`
       ).join('\n\n');
       songs.push({
-        id:       `a_${song.title}`,
-        title:    song.title    ?? '',
-        singer:   '',
-        category: section.keny ?? 'ዝማሬ',
-        level:    'ለአድቫንስ',
-        qegnet:   '',
+        id:            `a_${song.title}`,
+        title:         song.title    ?? '',
+        singer:        '',
+        category:      section.keny ?? 'ዝማሬ',
+        level:         'ለአድቫንስ',
+        qegnet:        '',
         lyrics,
+        isBeginnerRef: song.isBeginnerRef ?? false,
+        refNote:       song.refNote ?? '',
       });
     }
   }
@@ -403,14 +405,27 @@ export default function SongScreen({ navigation }) {
                   const cc = CAT_COLORS[item.category];
                   return (
                     <TouchableOpacity
-                      style={styles.songCard}
-                      onPress={() => setDetailSong(item)}
+                      style={[styles.songCard, item.isBeginnerRef && { borderLeftColor: '#C9A84C', borderLeftWidth: 4 }]}
+                      onPress={() => {
+                        if (item.isBeginnerRef) {
+                          setLevel('ለጀማሪ');
+                          setFilterCat('ሰላምታ');
+                          setQuery(item.title);
+                        } else {
+                          setDetailSong(item);
+                        }
+                      }}
                       activeOpacity={0.85}
                     >
                       <Image source={MEXMUR_IMG} style={styles.songThumb} resizeMode="cover" />
 
                       <View style={styles.songContent}>
                         <Text style={styles.songTitle} numberOfLines={1}>{item.title}</Text>
+                        {item.isBeginnerRef ? (
+                          <Text style={{ fontSize: 11, color: '#C9A84C', fontWeight: '700', marginTop: 2 }}>
+                            ↩ ለጀማሪ ሰላምታ ይሂዱ
+                          </Text>
+                        ) : null}
                         {item.singer ? (
                           <Text style={styles.songSinger} numberOfLines={1}>✏️ {item.singer}</Text>
                         ) : null}
