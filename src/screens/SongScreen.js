@@ -71,7 +71,7 @@ const CAT_COLORS = {
   'ባቲ ቅኝት':       { bg: '#EFF6FF', text: '#1D4ED8', activeBg: '#1D4ED8' },
   'አምባሰል ቅኝት':   { bg: '#FEF9C3', text: '#92400E', activeBg: '#92400E' },
   'ግርፍ':           { bg: '#FEF2F2', text: '#991B1B', activeBg: '#991B1B' },
-  'በግል የሚሰራ':     { bg: '#F5F3FF', text: '#6D28D9', activeBg: '#6D28D9' },
+  'በተማሪዎች የሚሰራ': { bg: '#F5F3FF', text: '#6D28D9', activeBg: '#6D28D9' },
 };
 
 // ─── Level Picker Modal ────────────────────────────────────────────────────────
@@ -107,7 +107,7 @@ function LevelPickerModal({ visible, onSelect, onDismiss }) {
                   <Text style={lp.cardTitle}>ለጀማሪ</Text>
                   <Text style={lp.cardSub}>Beginner · {beginnerCount} ዝማሬ</Text>
                   <View style={lp.cardCatsRow}>
-                    {['ሰላምታ', 'ትዝታ', 'ቸርነት', 'በግል የሚሰራ'].map(c => (
+                    {['ሰላምታ', 'ትዝታ', 'ቸርነት', 'በተማሪዎች የሚሰራ'].map(c => (
                       <View key={c} style={lp.cardCatPill}>
                         <Text style={lp.cardCatPillTxt}>{c}</Text>
                       </View>
