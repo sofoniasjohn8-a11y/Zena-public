@@ -55,7 +55,7 @@ import BEGENA_SONGS from '../data/begena_songs.json';
 import ADVANCE_SONGS from '../data/advance_songs.json';
 
 const BEGINNER_COUNT = Array.isArray(BEGENA_SONGS) ? BEGENA_SONGS.length : 0;
-const ADVANCE_COUNT  = (ADVANCE_SONGS.sections ?? []).reduce((s, sec) => s + sec.songs.length, 0);
+const ADVANCE_COUNT  = Array.isArray(ADVANCE_SONGS) ? ADVANCE_SONGS.length : 0;
 const TOTAL_SONGS    = BEGINNER_COUNT + ADVANCE_COUNT;
 
 export default function HomeScreen({ navigation }) {

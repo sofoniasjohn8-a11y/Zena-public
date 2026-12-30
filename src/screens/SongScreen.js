@@ -36,24 +36,17 @@ function buildSongs() {
     });
   }
 
-  // Advance songs from advance_songs.json
-  for (const section of (ADVANCE_SONGS_RAW.sections ?? [])) {
-    for (const song of (section.songs ?? [])) {
-      const lyrics = (song.stanzas ?? []).map(st =>
-        `[ቁ. ${st.number}]\n${(st.lines ?? []).join('\n')}`
-      ).join('\n\n');
-      songs.push({
-        id:            `a_${song.title}`,
-        title:         song.title    ?? '',
-        singer:        '',
-        category:      section.keny ?? 'ዝማሬ',
-        level:         'ለአድቫንስ',
-        qegnet:        '',
-        lyrics,
-        isBeginnerRef: song.isBeginnerRef ?? false,
-        refNote:       song.refNote ?? '',
-      });
-    }
+  // Advance songs from advance_songs.json (flat array)
+  for (const s of (ADVANCE_SONGS_RAW ?? [])) {
+    songs.push({
+      id:       `a_${s.id}`,
+      title:    s.title   ?? '',
+      singer:   s.author  ?? '',
+      category: s.scale   ?? 'ዝማሬ',
+      level:    'ለአድቫንስ',
+      qegnet:   (s.notation ?? []).join('\n'),
+      lyrics:   (s.lyrics   ?? []).join('\n'),
+    });
   }
 
   return songs;
@@ -133,7 +126,7 @@ function LevelPickerModal({ visible, onSelect, onDismiss }) {
                   <Text style={lp.cardTitle}>ለአድቫንስ</Text>
                   <Text style={lp.cardSub}>Advanced · {advanceCount} ዝማሬ</Text>
                   <View style={lp.cardCatsRow}>
-                    {['ንዑስ ትዝታ', 'ባቲ', 'አምባሰል', 'ግርፍ'].map(c => (
+                    {['ሰላምታ', 'ትዝታ', 'ቸርነት', 'በተማሪዎች የሚሰራ'].map(c => (
                       <View key={c} style={[lp.cardCatPill, { backgroundColor: 'rgba(255,255,255,0.2)' }]}>
                         <Text style={lp.cardCatPillTxt}>{c}</Text>
                       </View>
