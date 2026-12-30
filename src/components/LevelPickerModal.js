@@ -4,35 +4,47 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AppText from './AppText';
 import Glyph from './Glyph';
-import { COLORS, GRADIENTS, RADIUS, SPACING } from '../constants/theme';
+import { COLORS, RADIUS, SPACING } from '../constants/theme';
 import { LEVELS, countByLevel } from '../data/songLibrary';
 
 const CATS = ['ሰላምታ', 'ትዝታ', 'ቸርነት', 'በተማሪዎች የሚሰራ'];
 
-function LevelCard({ level, index, count, gradient, onPress }) {
+function LevelCard({ level, index, count, accent, onPress }) {
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.88}>
-      <LinearGradient colors={gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.cardGrad}>
-        <View style={styles.cardTop}>
-          <View style={styles.cardNumber}>
-            <AppText style={styles.cardNumberTxt}>{index}</AppText>
-          </View>
-          <View style={styles.cardText}>
-            <AppText style={styles.cardTitle}>{level}</AppText>
-            <AppText style={styles.cardSub}>{count} ዝማሬ</AppText>
-          </View>
-          <View style={styles.cardArrow}>
-            <Glyph size={15} color={COLORS.background}>→</Glyph>
-          </View>
+    <TouchableOpacity
+      style={[styles.card, { borderColor: `${accent}55` }]}
+      onPress={onPress}
+      activeOpacity={0.88}
+    >
+      <LinearGradient
+        colors={[`${accent}1F`, 'rgba(0,0,0,0)']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <View style={styles.cardTop}>
+        <View style={[styles.medallion, { borderColor: `${accent}88` }]}>
+          <AppText style={[styles.medallionTxt, { color: accent }]}>{index}</AppText>
         </View>
-        <View style={styles.pillRow}>
-          {CATS.map(cat => (
-            <View key={cat} style={styles.pill}>
-              <AppText style={styles.pillTxt}>{cat}</AppText>
-            </View>
-          ))}
+        <View style={styles.cardText}>
+          <AppText style={styles.cardTitle}>{level}</AppText>
+          <AppText style={styles.cardSub}>{count} ዝማሬ</AppText>
         </View>
-      </LinearGradient>
+        <View style={[styles.cardArrow, { backgroundColor: accent }]}>
+          <Glyph size={15} color={COLORS.background}>→</Glyph>
+        </View>
+      </View>
+
+      <View style={styles.cardRule} />
+
+      <View style={styles.pillRow}>
+        {CATS.map(cat => (
+          <View key={cat} style={styles.pill}>
+            <AppText style={styles.pillTxt}>{cat}</AppText>
+          </View>
+        ))}
+      </View>
     </TouchableOpacity>
   );
 }
@@ -43,7 +55,7 @@ export default function LevelPickerModal({ visible, onSelect, onDismiss }) {
 
   return (
     <Modal visible={visible} transparent animationType="slide" statusBarTranslucent onRequestClose={onDismiss}>
-      <View style={styles.screen}>
+      <LinearGradient colors={['#1A1510', COLORS.background]} style={styles.screen}>
         <ScrollView
           contentContainerStyle={{ paddingTop: insets.top + SPACING.huge, paddingBottom: insets.bottom + SPACING.xl }}
           showsVerticalScrollIndicator={false}
@@ -63,14 +75,14 @@ export default function LevelPickerModal({ visible, onSelect, onDismiss }) {
               level={LEVELS.BEGINNER}
               index={1}
               count={countByLevel(LEVELS.BEGINNER)}
-              gradient={GRADIENTS.beginner}
+              accent={COLORS.gold}
               onPress={() => onSelect(LEVELS.BEGINNER)}
             />
             <LevelCard
               level={LEVELS.ADVANCED}
               index={2}
               count={countByLevel(LEVELS.ADVANCED)}
-              gradient={GRADIENTS.advanced}
+              accent={COLORS.advanced}
               onPress={() => onSelect(LEVELS.ADVANCED)}
             />
           </View>
@@ -80,13 +92,13 @@ export default function LevelPickerModal({ visible, onSelect, onDismiss }) {
             <AppText style={styles.cancelTxt}>ተመለስ</AppText>
           </TouchableOpacity>
         </ScrollView>
-      </View>
+      </LinearGradient>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
-  screen:      { flex: 1, backgroundColor: COLORS.background, paddingHorizontal: SPACING.xl },
+  screen:      { flex: 1, paddingHorizontal: SPACING.xl },
   ornament:    { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, marginBottom: SPACING.lg },
   ornamentLine:{ flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: COLORS.goldLine },
   title:       { fontSize: 27, fontWeight: 'bold', color: COLORS.textPrimary, textAlign: 'center' },
@@ -94,24 +106,30 @@ const styles = StyleSheet.create({
   prompt:      { fontSize: 14, color: COLORS.textSecondary, textAlign: 'center', marginTop: SPACING.lg, marginBottom: SPACING.xl },
 
   cards:       { gap: SPACING.lg },
-  card:        { borderRadius: RADIUS.xl, overflow: 'hidden', borderWidth: 1, borderColor: COLORS.border },
-  cardGrad:    { padding: SPACING.lg },
-  cardTop:     { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
-  cardNumber:  {
-    width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)',
+  card:        {
+    borderRadius: RADIUS.xl, overflow: 'hidden', borderWidth: 1,
+    backgroundColor: COLORS.surface, padding: SPACING.lg,
   },
-  cardNumberTxt:{ fontSize: 20, fontWeight: '900', color: COLORS.textPrimary },
+  cardTop:     { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
+  medallion:   {
+    width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center',
+    backgroundColor: COLORS.goldSoft, borderWidth: 1,
+  },
+  medallionTxt:{ fontSize: 19, fontWeight: '900' },
   cardText:    { flex: 1 },
   cardTitle:   { fontSize: 21, fontWeight: 'bold', color: COLORS.textPrimary },
-  cardSub:     { fontSize: 12, color: 'rgba(246,240,228,0.66)', marginTop: 3 },
+  cardSub:     { fontSize: 12, color: COLORS.textSecondary, marginTop: 3, letterSpacing: 0.3 },
   cardArrow:   {
     width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center',
-    backgroundColor: COLORS.gold,
   },
-  pillRow:     { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: SPACING.md },
-  pill:        { paddingHorizontal: 10, paddingVertical: 4, borderRadius: RADIUS.pill, backgroundColor: 'rgba(255,255,255,0.14)' },
-  pillTxt:     { fontSize: 11, color: COLORS.textPrimary, fontWeight: '600' },
+  cardRule:    { height: StyleSheet.hairlineWidth, backgroundColor: COLORS.goldLine, marginVertical: SPACING.md },
+
+  pillRow:     { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  pill:        {
+    paddingHorizontal: 10, paddingVertical: 4, borderRadius: RADIUS.pill,
+    borderWidth: 1, borderColor: COLORS.border, backgroundColor: COLORS.surfaceAlt,
+  },
+  pillTxt:     { fontSize: 11, color: COLORS.textSecondary, fontWeight: '600' },
 
   cancelBtn:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: SPACING.sm, marginTop: SPACING.xxl, paddingVertical: SPACING.md },
   cancelTxt:   { fontSize: 14, color: COLORS.textSecondary, fontWeight: '600' },

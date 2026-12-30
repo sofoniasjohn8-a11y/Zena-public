@@ -76,7 +76,7 @@ export default function SongScreen({ navigation }) {
 
           {/* Search */}
           <View style={styles.searchWrap}>
-            <Glyph size={13} color={COLORS.textMuted}>🔍</Glyph>
+            <Glyph size={13} color={COLORS.goldDeep}>🔍</Glyph>
             <TextInput
               style={styles.searchInput}
               placeholder="ርዕስ ወይም ዘማሪ ፈልግ…"
@@ -153,8 +153,8 @@ const styles = StyleSheet.create({
 
   searchWrap:  {
     flexDirection: 'row', alignItems: 'center', gap: SPACING.sm,
-    backgroundColor: COLORS.surface, borderRadius: RADIUS.pill,
-    borderWidth: 1, borderColor: COLORS.border,
+    backgroundColor: COLORS.surfaceAlt, borderRadius: RADIUS.pill,
+    borderWidth: 1, borderColor: COLORS.borderStrong,
     paddingHorizontal: SPACING.lg, height: 46,
     marginHorizontal: SPACING.xl, marginTop: SPACING.lg,
   },
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
   catRow:    { paddingHorizontal: SPACING.xl, gap: SPACING.sm, paddingVertical: 2 },
   chip:      {
     paddingHorizontal: 14, paddingVertical: 7, borderRadius: RADIUS.pill,
-    borderWidth: 1, borderColor: COLORS.border, backgroundColor: COLORS.surface,
+    borderWidth: 1, borderColor: COLORS.border, backgroundColor: COLORS.surfaceAlt,
   },
   chipActive:{ backgroundColor: COLORS.gold, borderColor: COLORS.gold },
   chipTxt:   { fontSize: 13, fontWeight: '700' },

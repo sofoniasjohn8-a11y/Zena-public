@@ -5,14 +5,16 @@ import Glyph from './Glyph';
 import { COLORS, RADIUS, SPACING } from '../constants/theme';
 import { categoryTint } from '../data/songLibrary';
 
-/** One song row in the library list. */
+/** One song row in the library list — gilded ink card. */
 export default function SongCard({ song, onPress }) {
   const tint = categoryTint(song.category);
 
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.85}>
-      <View style={[styles.note, { backgroundColor: tint.bg, borderColor: tint.border }]}>
-        <Glyph size={15} color={tint.text}>♪</Glyph>
+      <View style={[styles.rule, { backgroundColor: tint.text }]} />
+
+      <View style={styles.note}>
+        <Glyph size={15} color={COLORS.gold}>♪</Glyph>
       </View>
 
       <View style={styles.body}>
@@ -29,7 +31,7 @@ export default function SongCard({ song, onPress }) {
         <View style={[styles.badge, { backgroundColor: tint.bg, borderColor: tint.border }]}>
           <AppText style={[styles.badgeTxt, { color: tint.text }]}>{song.category}</AppText>
         </View>
-        <Glyph size={16} color={COLORS.textMuted}>›</Glyph>
+        <Glyph size={16} color={COLORS.goldDeep}>›</Glyph>
       </View>
     </TouchableOpacity>
   );
@@ -47,8 +49,13 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.md,
     marginBottom: SPACING.sm,
+    overflow: 'hidden',
   },
-  note:     { width: 38, height: 38, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  rule:     { position: 'absolute', left: 0, top: 0, bottom: 0, width: 2, opacity: 0.55 },
+  note:     {
+    width: 38, height: 38, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center',
+    backgroundColor: COLORS.goldSoft, borderWidth: 1, borderColor: COLORS.borderStrong,
+  },
   body:     { flex: 1 },
   title:    { fontSize: 16, fontWeight: 'bold', color: COLORS.textPrimary, marginBottom: 3 },
   meta:     { fontSize: 12, color: COLORS.textSecondary, marginBottom: 2 },

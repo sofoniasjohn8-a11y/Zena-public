@@ -49,18 +49,26 @@ export const ALL_SONGS = buildSongs();
 export const countByLevel = level => ALL_SONGS.filter(s => s.level === level).length;
 
 // ─── Category tints on the ink background ─────────────────────────────────────
-const CATEGORY_TINTS = {
-  'ሰላምታ':          { text: '#8FB8EE', bg: 'rgba(143,184,238,0.14)', border: 'rgba(143,184,238,0.38)' },
-  'ትዝታ':           { text: '#7ED0A5', bg: 'rgba(126,208,165,0.14)', border: 'rgba(126,208,165,0.38)' },
-  'ቸርነት':          { text: '#E4B663', bg: 'rgba(228,182,99,0.14)',  border: 'rgba(228,182,99,0.38)' },
-  'ዝማሬ':           { text: '#E4B663', bg: 'rgba(228,182,99,0.14)',  border: 'rgba(228,182,99,0.38)' },
-  'ንዑስ ትዝታ ቅኝት': { text: '#7ED0A5', bg: 'rgba(126,208,165,0.14)', border: 'rgba(126,208,165,0.38)' },
-  'ባቲ ቅኝት':       { text: '#8FB8EE', bg: 'rgba(143,184,238,0.14)', border: 'rgba(143,184,238,0.38)' },
-  'አምባሰል ቅኝት':   { text: '#E4B663', bg: 'rgba(228,182,99,0.14)',  border: 'rgba(228,182,99,0.38)' },
-  'ግርፍ':           { text: '#E88B85', bg: 'rgba(232,139,133,0.14)', border: 'rgba(232,139,133,0.38)' },
-  'በተማሪዎች የሚሰራ': { text: '#B9A6F0', bg: 'rgba(185,166,240,0.14)', border: 'rgba(185,166,240,0.38)' },
+// Warm manuscript tones only: gold, bronze and sand keep the library in the
+// same ink-and-gold family as the rest of the app.
+const TONE = {
+  gold:   { text: '#E4B663', bg: 'rgba(228,182,99,0.13)',  border: 'rgba(228,182,99,0.34)' },
+  bronze: { text: '#D8923F', bg: 'rgba(216,146,63,0.13)',  border: 'rgba(216,146,63,0.32)' },
+  sand:   { text: '#CBB08A', bg: 'rgba(203,176,138,0.12)', border: 'rgba(203,176,138,0.30)' },
 };
 
-const DEFAULT_TINT = { text: '#E4B663', bg: 'rgba(228,182,99,0.14)', border: 'rgba(228,182,99,0.38)' };
+const CATEGORY_TINTS = {
+  'ሰላምታ':          TONE.gold,
+  'ትዝታ':           TONE.bronze,
+  'ቸርነት':          TONE.sand,
+  'ዝማሬ':           TONE.gold,
+  'ንዑስ ትዝታ ቅኝት': TONE.bronze,
+  'ባቲ ቅኝት':       TONE.gold,
+  'አምባሰል ቅኝት':   TONE.bronze,
+  'ግርፍ':           TONE.sand,
+  'በተማሪዎች የሚሰራ': TONE.sand,
+};
+
+const DEFAULT_TINT = TONE.gold;
 
 export const categoryTint = category => CATEGORY_TINTS[category] ?? DEFAULT_TINT;

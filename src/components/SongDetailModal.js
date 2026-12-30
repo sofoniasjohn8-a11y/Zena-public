@@ -66,6 +66,14 @@ export default function SongDetailModal({ song, onClose }) {
               </View>
             ) : null}
 
+            {song.qegnet && song.lyrics ? (
+              <View style={styles.ornament}>
+                <View style={styles.ornamentLine} />
+                <View style={styles.ornamentDiamond} />
+                <View style={styles.ornamentLine} />
+              </View>
+            ) : null}
+
             {song.lyrics ? (
               <View style={styles.block}>
                 <AppText style={styles.blockLabel}>ግጥም</AppText>
@@ -104,9 +112,12 @@ const styles = StyleSheet.create({
   body:        { paddingHorizontal: SPACING.xl, paddingTop: SPACING.lg },
   block:       { marginBottom: SPACING.xxl },
   blockLabel:  {
-    fontSize: 12, fontWeight: '800', color: COLORS.goldDeep,
-    letterSpacing: 2, textAlign: 'center', marginBottom: SPACING.md,
+    fontSize: 12, fontWeight: '800', color: COLORS.gold,
+    letterSpacing: 3, textAlign: 'center', marginBottom: SPACING.md,
   },
+  ornament:      { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm, marginBottom: SPACING.xxl },
+  ornamentLine:  { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: COLORS.goldLine },
+  ornamentDiamond:{ width: 6, height: 6, backgroundColor: COLORS.gold, transform: [{ rotate: '45deg' }], opacity: 0.8 },
   qegnetBox:   {
     backgroundColor: COLORS.surfaceAlt,
     borderRadius: RADIUS.lg,
