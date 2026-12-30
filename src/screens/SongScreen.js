@@ -107,7 +107,10 @@ export default function SongScreen({ navigation }) {
                   onPress={() => setFilterCat(cat)}
                   activeOpacity={0.8}
                 >
-                  <AppText style={[styles.chipTxt, { color: active ? COLORS.background : COLORS.textSecondary }]}>
+                  <AppText
+                    numberOfLines={1}
+                    style={[styles.chipTxt, { color: active ? COLORS.background : COLORS.textSecondary }]}
+                  >
                     {cat}
                   </AppText>
                 </TouchableOpacity>
@@ -160,14 +163,15 @@ const styles = StyleSheet.create({
   },
   searchInput: { flex: 1, fontSize: 14, color: COLORS.textPrimary, paddingVertical: 0, fontFamily: 'Nyala' },
 
-  catScroll: { marginTop: SPACING.md, flexGrow: 0 },
-  catRow:    { paddingHorizontal: SPACING.xl, gap: SPACING.sm, paddingVertical: 2 },
+  catScroll: { marginTop: SPACING.md, flexGrow: 0, flexShrink: 0 },
+  catRow:    { paddingHorizontal: SPACING.xl, gap: SPACING.sm, paddingVertical: 2, alignItems: 'center' },
   chip:      {
-    paddingHorizontal: 14, paddingVertical: 7, borderRadius: RADIUS.pill,
+    height: 34, minWidth: 64, paddingHorizontal: 14, borderRadius: RADIUS.pill,
+    alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: COLORS.border, backgroundColor: COLORS.surfaceAlt,
   },
   chipActive:{ backgroundColor: COLORS.gold, borderColor: COLORS.gold },
-  chipTxt:   { fontSize: 13, fontWeight: '700' },
+  chipTxt:   { fontSize: 13, fontWeight: '700', lineHeight: 20 },
 
   list:      { paddingHorizontal: SPACING.xl, paddingTop: SPACING.lg, paddingBottom: SPACING.xxl },
 
