@@ -1,10 +1,11 @@
 import React from 'react';
 import {
-  View, Text, StyleSheet, TouchableOpacity,
-  ScrollView, Linking, ImageBackground,
+  View, Text, StyleSheet, TouchableOpacity, ScrollView, Linking, ImageBackground,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { FontAwesome5, MaterialCommunityIcons, Feather } from '@expo/vector-icons';
+import AppText from '../components/AppText';
+import Glyph from '../components/Glyph';
+import { COLORS, MAX_WIDTH, RADIUS, SPACING } from '../constants/theme';
 
 const BG = require('../../assets/back-2.jpg');
 
@@ -13,67 +14,55 @@ const CONTACTS = [
     id:         'phone',
     label:      'ስልክ',
     value:      '0979 649 002',
-    color:      '#16A34A',
-    bgColor:    '#F0FDF4',
-    borderColor:'#86EFAC',
+    color:      '#5FBF8C',
     action:     () => Linking.openURL('tel:0979649002'),
     actionLabel:'ደውል',
-    icon: (color) => <Feather name="phone-call" size={28} color={color} />,
+    icon: '📞',
   },
   {
     id:         'location',
     label:      'አድራሻ',
     value:      'ደብረ ማርቆስ፣ ጉዱ ካሳ 3ኛ ፎቅ',
-    color:      '#7C3AED',
-    bgColor:    '#F5F3FF',
-    borderColor:'#C4B5FD',
+    color:      '#B9A6F0',
     action:     () => Linking.openURL('https://maps.google.com/?q=Gudu+Kassa+Shopping+Mall+Debre+Markos+Ethiopia'),
     actionLabel:'ካርታ',
-    icon: (color) => <MaterialCommunityIcons name="map-marker" size={28} color={color} />,
+    icon: '📍',
   },
   {
     id:         'telegram',
     label:      'Telegram',
     value:      'ቡድናችን ይቀላቀሉ',
-    color:      '#0088CC',
-    bgColor:    '#EFF6FF',
-    borderColor:'#93C5FD',
+    color:      '#6FB8E8',
     action:     () => Linking.openURL('https://t.me/+fiN9c_bB-MA4Njk0'),
     actionLabel:'ይቀላቀሉ',
-    icon: (color) => <FontAwesome5 name="telegram-plane" size={28} color={color} />,
+    icon: '✈️',
   },
   {
     id:         'tiktok',
     label:      'TikTok',
     value:      '@zenabegena821',
-    color:      '#010101',
-    bgColor:    '#F9F9F9',
-    borderColor:'#D1D5DB',
+    color:      '#F6F0E4',
     action:     () => Linking.openURL('https://www.tiktok.com/@zenabegena821'),
     actionLabel:'ይጎብኙ',
-    icon: (color) => <FontAwesome5 name="tiktok" size={28} color={color} />,
+    icon: '🎬',
   },
   {
     id:         'website',
     label:      'ድህረ ገጽ',
     value:      'zenabegena12.netlify.app',
-    color:      '#0F766E',
-    bgColor:    '#F0FDF4',
-    borderColor:'#6EE7B7',
+    color:      '#6FD3C0',
     action:     () => Linking.openURL('https://zenabegena12.netlify.app/'),
     actionLabel:'ይጎብኙ',
-    icon: (color) => <Feather name="globe" size={28} color={color} />,
+    icon: '🌐',
   },
   {
     id:         'youtube',
     label:      'YouTube',
     value:      'ቻናላችን ይጎብኙ',
-    color:      '#DC2626',
-    bgColor:    '#FEF2F2',
-    borderColor:'#FCA5A5',
+    color:      '#E88B85',
     action:     () => Linking.openURL('https://youtube.com/@zenabegena63?si=bqUURegX9w7kNvR7'),
     actionLabel:'ይጎብኙ',
-    icon: (color) => <FontAwesome5 name="youtube" size={28} color={color} />,
+    icon: '▶️',
   },
 ];
 
@@ -84,97 +73,108 @@ export default function ContactScreen() {
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
-      {/* ── Hero ── */}
-      <ImageBackground source={BG} style={styles.hero} resizeMode="cover">
-        <LinearGradient
-          colors={['rgba(28,25,23,0.2)', 'rgba(28,25,23,0.80)', '#1C1917']}
-          style={styles.heroGrad}
-        >
-          <View style={styles.heroContent}>
-            <MaterialCommunityIcons name="contacts" size={52} color="#FCD34D" style={{ marginBottom: 10 }} />
-            <Text style={styles.heroTitle}>ያግኙን</Text>
-            <Text style={styles.heroSub}>ዜና በገና — Contact Us</Text>
-            <View style={styles.heroDivider} />
-            <Text style={styles.heroTagline}>
-              ለማንኛውም ጥያቄ እና መረጃ ያናግሩን
-            </Text>
-          </View>
-        </LinearGradient>
-      </ImageBackground>
+      <View style={styles.column}>
+        {/* ── Hero ── */}
+        <ImageBackground source={BG} style={styles.hero} resizeMode="cover">
+          <LinearGradient
+            colors={['rgba(14,12,10,0.35)', 'rgba(14,12,10,0.80)', COLORS.background]}
+            locations={[0, 0.6, 1]}
+            style={styles.heroGrad}
+          >
+            <View style={styles.heroBody}>
+              <View style={styles.heroIcon}>
+                <Glyph size={20} color={COLORS.gold}>✉</Glyph>
+              </View>
+              <Text style={styles.heroTitle}>ያግኙን</Text>
+              <AppText style={styles.heroSub}>ዜና በገና — Contact Us</AppText>
+              <View style={styles.heroRule} />
+              <AppText style={styles.heroTagline}>ለማንኛውም ጥያቄ እና መረጃ ያናግሩን</AppText>
+            </View>
+          </LinearGradient>
+        </ImageBackground>
 
-      {/* ── Contact cards ── */}
-      {CONTACTS.map(c => (
-        <TouchableOpacity
-          key={c.id}
-          style={[styles.card, { backgroundColor: c.bgColor, borderColor: c.borderColor }]}
-          onPress={c.action}
-          activeOpacity={0.8}
-        >
-          {/* Icon circle */}
-          <View style={[styles.iconWrap, { backgroundColor: c.color + '18', borderColor: c.color + '40' }]}>
-            {c.icon(c.color)}
-          </View>
+        {/* ── Contact rows ── */}
+        <View style={styles.list}>
+          {CONTACTS.map(c => (
+            <TouchableOpacity
+              key={c.id}
+              style={styles.card}
+              onPress={c.action}
+              activeOpacity={0.85}
+            >
+              <View style={[styles.iconWrap, { backgroundColor: c.color + '1F', borderColor: c.color + '40' }]}>
+                <AppText style={styles.iconEmoji}>{c.icon}</AppText>
+              </View>
 
-          {/* Text */}
-          <View style={styles.cardBody}>
-            <Text style={[styles.cardLabel, { color: c.color }]}>{c.label}</Text>
-            <Text style={styles.cardValue}>{c.value}</Text>
-          </View>
+              <View style={styles.cardBody}>
+                <AppText style={styles.cardLabel}>{c.label}</AppText>
+                <AppText style={styles.cardValue} numberOfLines={1}>{c.value}</AppText>
+              </View>
 
-          {/* Action button */}
-          <View style={[styles.actionBtn, { backgroundColor: c.color }]}>
-            <Text style={styles.actionBtnTxt}>{c.actionLabel}</Text>
-          </View>
-        </TouchableOpacity>
-      ))}
+              <View style={[styles.actionPill, { borderColor: c.color + '55', backgroundColor: c.color + '14' }]}>
+                <AppText style={[styles.actionTxt, { color: c.color }]}>{c.actionLabel}</AppText>
+                <Glyph size={11} color={c.color}>→</Glyph>
+              </View>
+            </TouchableOpacity>
+          ))}
+        </View>
 
-      {/* ── Note ── */}
-      <View style={styles.note}>
-        <MaterialCommunityIcons name="lightbulb-outline" size={20} color="#92400E" style={{ marginTop: 1 }} />
-        <Text style={styles.noteText}>
-          ለተጨማሪ ዝማሬዎች፣ ትምህርቶች እና ዜናዎች ቻናላችንን ይከተሉ።
-        </Text>
+        {/* ── Note ── */}
+        <View style={styles.note}>
+          <AppText style={styles.noteEmoji}>💡</AppText>
+          <AppText style={styles.noteText}>
+            ለተጨማሪ ዝማሬዎች፣ ትምህርቶች እና ዜናዎች ቻናላችንን ይከተሉ።
+          </AppText>
+        </View>
       </View>
-
-      <View style={{ height: 40 }} />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F4' },
-  content:   { paddingBottom: 20 },
+  container: { flex: 1, backgroundColor: COLORS.background },
+  content:   { paddingBottom: SPACING.xxl },
+  column:    { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
 
   // Hero
-  hero:        { height: 260 },
+  hero:        { height: 250 },
   heroGrad:    { flex: 1, justifyContent: 'flex-end' },
-  heroContent: { alignItems: 'center', paddingBottom: 28, paddingHorizontal: 24 },
-  heroTitle:   { fontSize: 30, fontWeight: 'bold', color: '#FFF8E7', letterSpacing: 2, fontFamily: 'Nyala' },
-  heroSub:     { fontSize: 13, color: '#A8A29E', marginTop: 4, letterSpacing: 0.5, fontFamily: 'Nyala' },
-  heroDivider: { width: 60, height: 2, backgroundColor: '#C9A84C', marginVertical: 10 },
-  heroTagline: { fontSize: 13, color: '#FCD34D', fontWeight: '600', textAlign: 'center', fontFamily: 'Nyala' },
-
-  // Cards
-  card: {
-    flexDirection: 'row', alignItems: 'center',
-    marginHorizontal: 16, marginTop: 14,
-    borderRadius: 18, padding: 16, borderWidth: 1.5,
-    elevation: 2, gap: 12,
-    shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 },
+  heroBody:    { alignItems: 'center', paddingBottom: SPACING.xxl, paddingHorizontal: SPACING.xl },
+  heroIcon:    {
+    width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center',
+    backgroundColor: COLORS.goldSoft, borderWidth: 1, borderColor: COLORS.borderStrong, marginBottom: SPACING.md,
   },
-  iconWrap:     { width: 58, height: 58, borderRadius: 18, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-  cardBody:     { flex: 1 },
-  cardLabel:    { fontSize: 16, fontWeight: '800', marginBottom: 2, fontFamily: 'Nyala' },
-  cardValue:    { fontSize: 13, color: '#44403C', fontFamily: 'Nyala' },
-  actionBtn:    { paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12 },
-  actionBtnTxt: { color: '#FFF', fontWeight: '700', fontSize: 13, fontFamily: 'Nyala' },
+  heroTitle:   { fontSize: 30, fontWeight: 'bold', color: COLORS.textPrimary, letterSpacing: 1, fontFamily: 'Nyala' },
+  heroSub:     { fontSize: 12, color: COLORS.textSecondary, marginTop: 5, letterSpacing: 1 },
+  heroRule:    { width: 44, height: 2, backgroundColor: COLORS.gold, marginVertical: SPACING.md, opacity: 0.85 },
+  heroTagline: { fontSize: 13, color: COLORS.gold, fontWeight: '600', textAlign: 'center' },
+
+  // Rows
+  list:      { paddingHorizontal: SPACING.xl, marginTop: SPACING.xl, gap: SPACING.sm },
+  card:      {
+    flexDirection: 'row', alignItems: 'center', gap: SPACING.md,
+    backgroundColor: COLORS.surface, borderRadius: RADIUS.lg,
+    borderWidth: 1, borderColor: COLORS.border, padding: SPACING.md,
+  },
+  iconWrap:  { width: 46, height: 46, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  iconEmoji: { fontSize: 18, lineHeight: 24 },
+  cardBody:  { flex: 1 },
+  cardLabel: { fontSize: 15, fontWeight: '800', color: COLORS.textPrimary, marginBottom: 3 },
+  cardValue: { fontSize: 12, color: COLORS.textSecondary },
+  actionPill:{
+    flexDirection: 'row', alignItems: 'center', gap: 5,
+    paddingHorizontal: 10, paddingVertical: 6,
+    borderRadius: RADIUS.pill, borderWidth: 1,
+  },
+  actionTxt: { fontSize: 11, fontWeight: '700' },
 
   // Note
   note: {
-    flexDirection: 'row', alignItems: 'flex-start', gap: 10,
-    marginHorizontal: 16, marginTop: 20,
-    backgroundColor: '#FEF9C3', borderRadius: 14,
-    padding: 14, borderWidth: 1, borderColor: '#FDE68A',
+    flexDirection: 'row', alignItems: 'flex-start', gap: SPACING.md,
+    marginHorizontal: SPACING.xl, marginTop: SPACING.xl,
+    backgroundColor: COLORS.surfaceAlt, borderRadius: RADIUS.lg,
+    borderWidth: 1, borderColor: COLORS.border, padding: SPACING.lg,
   },
-  noteText: { flex: 1, fontSize: 13, color: '#92400E', lineHeight: 20, fontFamily: 'Nyala' },
+  noteEmoji: { fontSize: 14, lineHeight: 20 },
+  noteText: { flex: 1, fontSize: 13, color: COLORS.textSecondary, lineHeight: 22 },
 });

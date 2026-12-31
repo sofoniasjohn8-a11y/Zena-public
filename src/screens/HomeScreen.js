@@ -1,9 +1,15 @@
 import React from 'react';
 import {
-  View, Text, StyleSheet, TouchableOpacity,
-  ScrollView, StatusBar, Image,
+  View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, StatusBar,
 } from 'react-native';
-import { COLORS } from '../constants/colors';
+import { LinearGradient } from 'expo-linear-gradient';
+import AppText from '../components/AppText';
+import Glyph from '../components/Glyph';
+import SectionHeader from '../components/SectionHeader';
+import StatsBar from '../components/StatsBar';
+import InstrumentCard from '../components/InstrumentCard';
+import { COLORS, GRADIENTS, MAX_WIDTH, RADIUS, SPACING } from '../constants/theme';
+import { ALL_SONGS, LEVELS, countByLevel } from '../data/songLibrary';
 
 // ─── Images ────────────────────────────────────────────────────────────────────
 const STAFF_IMAGE = require('../../assets/memhrzena.jpg');
@@ -22,188 +28,193 @@ const INSTRUMENTS = [
   { name: 'መሰንቆ', desc: 'ቀስቃሽ ባህላዊ ዜማ' },
 ];
 
-const INFO_ITEMS = [
-  {
-    icon: '🎵',
-    title: 'ስለ እኛ',
-    body: 'ዮዳሄ መንፈሳዊ የዜማ መሣሪያዎች ማሰልጠኛ (ዜና በገና) ባለፉት 8 ዓመታት በርካታ ተማሪዎችን በክብር አሰልጥነን አስመርቀናል። የዘመናት ታሪክና መንፈሳዊ እሴት ያላቸውን የዜማ መሣሪያዎች በጥራት፣ በጽናት እና በጥበብ ማስተማር የዘወተር ተግባራችን ነው።',
-  },
-  {
-    icon: '🏫',
-    title: 'አድራሻ',
-    body: 'በደብረ ማርቆስ፣ ጉዱ ካሳ 3ኛ ፎቅ የምንገኝ ሲሆን የምናሰለጥነውም የበገና፣ የመሰንቆ፣ የክራር እና የዋሽንት ስልጠናዎችን በጥበብ እናሰለጥናለን።',
-  },
-  {
-    icon: '🛒',
-    title: 'ሽያጭ',
-    body: 'ለውድ ደንበኞቻችን በቤተሰብ ዋጋ የዜማ መሳሪያዎችን — በገና፣ ክራር፣ መሰንቆ፣ ዋሽንት — ከኛ ይግዙ። ቦርሳም (አስተማማኝ የመሳሪያዎች መያዣ) እንሸጣለን።',
-  },
-  {
-    icon: '💻',
-    title: 'Online ስልጠና',
-    body: 'ጊዜዎትን ለመቆጠብ ካሰቡም የ Online ስልጠና እንሰጣለን። ከቤትዎ ሆነው ሙዚቃ ይማሩ።',
-  },
-  {
-    icon: '🏆',
-    title: 'ጥቅሞቻችን',
-    body: '• ብቁ መምህራን\n• ተቀባይነት ያለው ሰርተፊኬት\n• የተሟላ የስልጠና ክፍል\n• ልዩ ሽልማት',
-  },
+const FACTS = [
+  { icon: '📍', text: 'ደብረ ማርቆስ፣ ጉዱ ካሳ 3ኛ ፎቅ' },
+  { icon: '🎓', text: 'ብቁ መምህራን · ተቀባይነት ያለው ሰርተፊኬት' },
+  { icon: '🛒', text: 'በቤተሰብ ዋጋ መሳሪያዎች እና ቦርሳ ሽያጭ' },
+  { icon: '💻', text: 'Online ስልጠና ይገኛል' },
 ];
 
-// Song counts from bundled data
-import BEGENA_SONGS from '../data/begena_songs.json';
-import ADVANCE_SONGS from '../data/advance_songs.json';
-
-const BEGINNER_COUNT = Array.isArray(BEGENA_SONGS) ? BEGENA_SONGS.length : 0;
-const ADVANCE_COUNT  = Array.isArray(ADVANCE_SONGS) ? ADVANCE_SONGS.length : 0;
-const TOTAL_SONGS    = BEGINNER_COUNT + ADVANCE_COUNT;
+const TOTAL_SONGS    = ALL_SONGS.length;
+const BEGINNER_COUNT = countByLevel(LEVELS.BEGINNER);
+const ADVANCE_COUNT  = countByLevel(LEVELS.ADVANCED);
 
 export default function HomeScreen({ navigation }) {
+  const openSongs = () => navigation.navigate('SongsTab');
+
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={{ paddingBottom: 40 }}
+      contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
-      <StatusBar backgroundColor="#1C1917" barStyle="light-content" />
+      <StatusBar backgroundColor={COLORS.background} barStyle="light-content" />
 
-      {/* ══ 1. HERO PHOTO ══ */}
-      <View style={styles.heroWrap}>
-        <Image source={STAFF_IMAGE} style={styles.hero} resizeMode="contain" />
-      </View>
-
-      {/* ══ 2. STATS STRIP ══ */}
-      <View style={styles.statsStrip}>
-        {[
-          { label: 'ዝማሬዎች',  value: TOTAL_SONGS,    color: COLORS.primary    },
-          { label: '8+ ዓመታት', value: '8+',           color: '#C9A84C'          },
-          { label: 'ለጀማሪ',   value: BEGINNER_COUNT, color: '#16A34A'          },
-          { label: 'ለአድቫንስ', value: ADVANCE_COUNT,  color: '#D97706'          },
-        ].map((s, i) => (
-          <React.Fragment key={i}>
-            {i > 0 && <View style={styles.statsDivider} />}
-            <View style={styles.statsItem}>
-              <Text style={[styles.statsValue, { color: s.color }]}>{s.value}</Text>
-              <Text style={styles.statsLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-                {s.label}
-              </Text>
+      <View style={styles.column}>
+        {/* ══ HERO ══ */}
+        <View style={styles.hero}>
+          <Image source={STAFF_IMAGE} style={StyleSheet.absoluteFill} resizeMode="cover" />
+          <LinearGradient
+            colors={GRADIENTS.heroScrim}
+            locations={[0, 0.58, 1]}
+            style={StyleSheet.absoluteFill}
+          />
+          <View style={styles.heroBody}>
+            <AppText style={styles.heroEyebrow}>መንፈሳዊ የዜማ ማሰልጠኛ ተቋም</AppText>
+            <Text style={styles.heroTitle}>ዜና በገና</Text>
+            <View style={styles.heroRule}>
+              <View style={styles.heroRuleLine} />
+              <View style={styles.heroRuleDot} />
+              <View style={styles.heroRuleLine} />
             </View>
-          </React.Fragment>
-        ))}
-      </View>
-
-      {/* ══ 3. ABOUT CARD ══ */}
-      <View style={styles.aboutCard}>
-        <Text style={styles.aboutTitle}>{'ዮዳሄ መንፈሳዊ የዜማ መሣሪያዎች ማሰልጠኛ እና መሸጫ'}</Text>
-        <Text style={styles.aboutSubtitle}>{'(ዜና በገና)'}</Text>
-        <View style={styles.aboutDivider} />
-        <Text style={styles.aboutText}>
-          {'ባለፉት 8 ዓመታት በርካታ ተማሪዎችን በክብር አሰልጥነን አስመርቀናል። የዘመናት ታሪክና መንፈሳዊ እሴት ያላቸውን የዜማ መሣሪያዎች በጥራት፣ በጽናት እና በጥበብ ማስተማር የዘወተር ተግባራችን ነው።'}
-        </Text>
-        <View style={[styles.aboutDivider, { marginTop: 10 }]} />
-        {[
-          { icon: '📍', text: 'ደብረ ማርቆስ፣ ጉዱ ካሳ 3ኛ ፎቅ' },
-          { icon: '🎓', text: 'ብቁ መምህራን · ተቀባይነት ያለው ሰርተፊኬት' },
-          { icon: '🛒', text: 'በቤተሰብ ዋጋ መሳሪያዎች እና ቦርሳ ሽያጭ' },
-          { icon: '💻', text: 'Online ስልጠና ይገኛል' },
-        ].map((item, i) => (
-          <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 }}>
-            <Text style={{ fontSize: 16 }}>{item.icon}</Text>
-            <Text style={[styles.aboutText, { marginBottom: 0 }]}>{item.text}</Text>
+            <AppText style={styles.heroSub}>
+              ዮዳሄ መንፈሳዊ የዜማ መሣሪያዎች ማሰልጠኛ እና መሸጫ
+            </AppText>
           </View>
-        ))}
-      </View>
-
-      {/* ══ 4. INSTRUMENT TILES ══ */}
-      <View style={styles.section}>
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>የ4ቱ የዜማ ስልጠናዎች</Text>
-          <TouchableOpacity
-            style={styles.sectionLink}
-            onPress={() => navigation.navigate('SongsTab')}
-          >
-            <Text style={styles.sectionLinkTxt}>ዝማሬዎች ›</Text>
-          </TouchableOpacity>
         </View>
-        <View style={styles.instrGrid}>
-          {INSTRUMENTS.map(item => (
-            <TouchableOpacity
-              key={item.name}
-              style={styles.instrTile}
-              onPress={() => navigation.navigate('SongsTab')}
-              activeOpacity={0.75}
-            >
-              <Image
-                source={INSTRUMENT_IMAGES[item.name]}
-                style={styles.instrImg}
-                resizeMode="cover"
-              />
-              <View style={styles.instrMeta}>
-                <Text style={styles.instrName}>{item.name}</Text>
-                <Text style={styles.instrDesc}>{item.desc}</Text>
+
+        {/* ══ STATS ══ */}
+        <StatsBar
+          style={styles.stats}
+          items={[
+            { label: 'ዝማሬዎች',    value: TOTAL_SONGS },
+            { label: '8+ ዓመታት',   value: '8+' },
+            { label: 'ለጀማሪ',      value: BEGINNER_COUNT, color: COLORS.beginner },
+            { label: 'ለአድቫንስ',   value: ADVANCE_COUNT,  color: COLORS.advanced },
+          ]}
+        />
+
+        {/* ══ ABOUT ══ */}
+        <View style={styles.about}>
+          <AppText style={styles.eyebrow}>ስለ እኛ</AppText>
+          <AppText style={styles.aboutTitle}>
+            ዮዳሄ መንፈሳዊ የዜማ መሣሪያዎች ማሰልጠኛ እና መሸጫ
+          </AppText>
+          <AppText style={styles.aboutSub}>(ዜና በገና)</AppText>
+
+          <View style={styles.divider} />
+
+          <AppText style={styles.aboutBody}>
+            ባለፉት 8 ዓመታት በርካታ ተማሪዎችን በክብር አሰልጥነን አስመርቀናል። የዘመናት ታሪክና መንፈሳዊ እሴት ያላቸውን የዜማ መሣሪያዎች በጥራት፣ በጽናት እና በጥበብ ማስተማር የዘወተር ተግባራችን ነው።
+          </AppText>
+
+          <View style={[styles.divider, { marginTop: SPACING.lg }]} />
+
+          {FACTS.map(fact => (
+            <View key={fact.text} style={styles.fact}>
+              <View style={styles.factIcon}>
+                <AppText style={styles.factEmoji}>{fact.icon}</AppText>
               </View>
-            </TouchableOpacity>
+              <AppText style={styles.factTxt}>{fact.text}</AppText>
+            </View>
           ))}
         </View>
-      </View>
 
+        {/* ══ INSTRUMENTS ══ */}
+        <View style={styles.section}>
+          <SectionHeader
+            eyebrow="ስልጠናዎች"
+            title="የ4ቱ የዜማ ስልጠናዎች"
+            action={{ label: 'ዝማሬዎች ›', onPress: openSongs }}
+          />
+          <View style={styles.grid}>
+            {INSTRUMENTS.map(item => (
+              <InstrumentCard
+                key={item.name}
+                name={item.name}
+                desc={item.desc}
+                image={INSTRUMENT_IMAGES[item.name]}
+                onPress={openSongs}
+              />
+            ))}
+          </View>
+        </View>
+
+        {/* ══ CTA ══ */}
+        <TouchableOpacity style={styles.cta} onPress={openSongs} activeOpacity={0.85}>
+          <LinearGradient
+            colors={GRADIENTS.gold}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.ctaGrad}
+          >
+            <Glyph size={15} color={COLORS.background}>♪</Glyph>
+            <AppText style={styles.ctaTxt}>ዝማሬዎችን ይመልከቱ</AppText>
+            <Glyph size={15} color={COLORS.background}>→</Glyph>
+          </LinearGradient>
+        </TouchableOpacity>
+
+        <View style={styles.footer}>
+          <View style={styles.footerLine} />
+          <AppText style={styles.footerTxt}>ዜና በገና</AppText>
+          <View style={styles.footerLine} />
+        </View>
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F4' },
+  container: { flex: 1, backgroundColor: COLORS.background },
+  content:   { paddingBottom: SPACING.xl },
+  column:    { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
 
-  // 1. Hero photo
-  heroWrap: { width: '100%', height: 320, backgroundColor: '#1C1917' },
-  hero:     { width: '100%', height: '100%' },
+  // Hero
+  hero:          { height: 380, justifyContent: 'flex-end', backgroundColor: COLORS.surface },
+  heroBody:      { paddingHorizontal: SPACING.xl, paddingBottom: SPACING.huge },
+  heroEyebrow:   {
+    fontSize: 11, fontWeight: '700', color: COLORS.gold,
+    letterSpacing: 1.5, marginBottom: SPACING.sm,
+  },
+  heroTitle:     {
+    fontSize: 40, fontWeight: '900', color: COLORS.textPrimary,
+    letterSpacing: 2, fontFamily: 'Nyala',
+  },
+  heroRule:      { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm, marginVertical: SPACING.md, maxWidth: 190 },
+  heroRuleLine:  { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: COLORS.gold, opacity: 0.6 },
+  heroRuleDot:   { width: 5, height: 5, backgroundColor: COLORS.gold, transform: [{ rotate: '45deg' }] },
+  heroSub:       { fontSize: 13, color: COLORS.textSecondary, lineHeight: 22 },
 
-  // 2. Stats strip
-  statsStrip:   {
-    flexDirection: 'row', backgroundColor: '#FFF',
-    marginHorizontal: 14, marginTop: -20,
-    borderRadius: 14, borderWidth: 1, borderColor: COLORS.border,
-    paddingVertical: 14, paddingHorizontal: 4,
-    elevation: 4, shadowColor: '#000', shadowOpacity: 0.08,
-    shadowRadius: 6, shadowOffset: { width: 0, height: 3 },
-  },
-  statsItem:    { flex: 1, alignItems: 'center', paddingHorizontal: 2 },
-  statsDivider: { width: 1, backgroundColor: COLORS.border, marginVertical: 4 },
-  statsValue:   { fontSize: 24, fontWeight: '800', marginBottom: 4, fontFamily: 'Nyala' },
-  statsLabel:   { fontSize: 13, color: COLORS.textSecondary, fontWeight: '600', textAlign: 'center', fontFamily: 'Nyala' },
+  // Stats
+  stats: { marginTop: -SPACING.xxl },
 
-  // 3. About card
-  aboutCard: {
-    backgroundColor: '#FFF', marginHorizontal: 14, marginTop: 20,
-    borderRadius: 14, borderWidth: 1, borderColor: COLORS.border,
-    padding: 16, elevation: 1,
+  // About
+  about:      {
+    marginHorizontal: SPACING.xl,
+    marginTop: SPACING.xxl,
+    backgroundColor: COLORS.surface,
+    borderRadius: RADIUS.xl,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: SPACING.lg,
   },
-  aboutTitle:    { fontSize: 18, fontWeight: 'bold', color: COLORS.textPrimary, marginBottom: 4, fontFamily: 'Nyala' },
-  aboutSubtitle: { fontSize: 15, fontWeight: '700', color: COLORS.primary, marginBottom: 10, fontFamily: 'Nyala' },
-  aboutDivider:  { height: 1, backgroundColor: COLORS.border, marginBottom: 12 },
-  aboutText:     { fontSize: 16, color: COLORS.textSecondary, lineHeight: 30, fontFamily: 'Nyala' },
+  eyebrow:    {
+    fontSize: 11, fontWeight: '700', color: COLORS.goldDeep,
+    letterSpacing: 1.2, marginBottom: SPACING.sm,
+  },
+  aboutTitle: { fontSize: 19, fontWeight: 'bold', color: COLORS.textPrimary, lineHeight: 30 },
+  aboutSub:   { fontSize: 14, fontWeight: '700', color: COLORS.gold, marginTop: 4 },
+  divider:    { height: StyleSheet.hairlineWidth, backgroundColor: COLORS.goldLine, marginVertical: SPACING.md },
+  aboutBody:  { fontSize: 15, color: COLORS.textSecondary, lineHeight: 30 },
+  fact:       { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, marginTop: SPACING.sm },
+  factIcon:   {
+    width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center',
+    backgroundColor: COLORS.goldSoft, borderWidth: 1, borderColor: COLORS.border,
+  },
+  factEmoji:  { fontSize: 12, lineHeight: 16 },
+  factTxt:    { flex: 1, fontSize: 14, color: COLORS.textSecondary },
 
-  // 4. Instrument section
-  section:       {
-    backgroundColor: '#FFF', marginHorizontal: 14, marginTop: 20,
-    borderRadius: 14, borderWidth: 1, borderColor: COLORS.border,
-    overflow: 'hidden', elevation: 1,
-  },
-  sectionHeader: {
-    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
-    paddingHorizontal: 14, paddingVertical: 12,
-    borderBottomWidth: 1, borderBottomColor: COLORS.border,
-  },
-  sectionTitle:  { fontSize: 17, fontWeight: 'bold', color: COLORS.textPrimary, fontFamily: 'Nyala' },
-  sectionLink:   { paddingHorizontal: 10, paddingVertical: 4, backgroundColor: '#FEF3C7', borderRadius: 20 },
-  sectionLinkTxt:{ fontSize: 14, fontWeight: 'bold', color: '#92400E', fontFamily: 'Nyala' },
-  instrGrid:     { flexDirection: 'row', flexWrap: 'wrap', padding: 10, gap: 10 },
-  instrTile:     {
-    width: '47%', backgroundColor: '#FFF8F0',
-    borderRadius: 12, borderWidth: 1, borderColor: '#FDE68A', overflow: 'hidden',
-  },
-  instrImg:  { width: '100%', height: 110 },
-  instrMeta: { paddingVertical: 10, paddingHorizontal: 10 },
-  instrName: { fontSize: 17, fontWeight: 'bold', color: COLORS.textPrimary, marginBottom: 3, fontFamily: 'Nyala' },
-  instrDesc: { fontSize: 14, color: COLORS.textSecondary, fontWeight: '600', fontFamily: 'Nyala' },
+  // Instruments
+  section: { marginTop: SPACING.xxl, paddingHorizontal: SPACING.xl },
+  grid:    { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: SPACING.md, marginTop: SPACING.lg },
+
+  // CTA
+  cta:     { marginHorizontal: SPACING.xl, marginTop: SPACING.xxl, borderRadius: RADIUS.pill, overflow: 'hidden' },
+  ctaGrad: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: SPACING.sm, paddingVertical: SPACING.lg },
+  ctaTxt:  { fontSize: 15, fontWeight: '800', color: COLORS.background, letterSpacing: 0.4 },
+
+  // Footer
+  footer:     { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, marginHorizontal: SPACING.xl, marginTop: SPACING.xxl },
+  footerLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: COLORS.goldLine },
+  footerTxt:  { fontSize: 11, color: COLORS.textMuted, letterSpacing: 3, fontWeight: '700' },
 });

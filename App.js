@@ -1,18 +1,37 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { NavigationContainer } from '@react-navigation/native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { DarkTheme, NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import * as Font from 'expo-font';
 import AppNavigator from './src/navigation/AppNavigator';
+import { COLORS, RADIUS, SPACING } from './src/constants/theme';
+
+const NAV_THEME = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    primary: COLORS.gold,
+    background: COLORS.background,
+    card: COLORS.navBg,
+    text: COLORS.textPrimary,
+    border: COLORS.border,
+    notification: COLORS.gold,
+  },
+};
 
 function Splash() {
   return (
-    <View style={styles.splash}>
+    <LinearGradient colors={['#17130E', COLORS.background]} style={styles.splash}>
+      <View style={styles.splashMark}>
+        <Text style={styles.splashGlyph}>♪</Text>
+      </View>
       <Text style={styles.splashTitle}>ዜና በገና</Text>
       <Text style={styles.splashSub}>መንፈሳዊ የዜማ ማሰልጠኛ ተቋም</Text>
-      <ActivityIndicator size="large" color="#FCD34D" style={{ marginTop: 24 }} />
-    </View>
+      <View style={styles.splashRule} />
+      <ActivityIndicator size="small" color={COLORS.gold} style={{ marginTop: 20 }} />
+    </LinearGradient>
   );
 }
 
@@ -29,8 +48,8 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <NavigationContainer>
-        <StatusBar style="light" backgroundColor="#1C1917" />
+      <NavigationContainer theme={NAV_THEME}>
+        <StatusBar style="light" backgroundColor={COLORS.background} />
         <AppNavigator />
       </NavigationContainer>
     </SafeAreaProvider>
@@ -39,14 +58,28 @@ export default function App() {
 
 const styles = StyleSheet.create({
   splash: {
-    flex: 1, backgroundColor: '#1C1917',
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  splashMark: {
+    width: 74, height: 74, borderRadius: RADIUS.xl,
     alignItems: 'center', justifyContent: 'center',
+    backgroundColor: COLORS.goldSoft,
+    borderWidth: 1, borderColor: COLORS.borderStrong,
+    marginBottom: SPACING.xl,
+  },
+  splashGlyph: {
+    fontSize: 34, lineHeight: 42, color: COLORS.gold,
   },
   splashTitle: {
-    fontSize: 36, fontWeight: 'bold', color: '#FCD34D',
-    letterSpacing: 2, marginBottom: 8,
+    fontSize: 34, fontWeight: 'bold', color: COLORS.textPrimary,
+    letterSpacing: 3, marginBottom: 8, fontFamily: 'Nyala',
   },
   splashSub: {
-    fontSize: 14, color: '#A8A29E', letterSpacing: 1,
+    fontSize: 12, color: COLORS.textSecondary, letterSpacing: 1.5,
+  },
+  splashRule: {
+    width: 40, height: 2, backgroundColor: COLORS.gold, marginTop: SPACING.lg, opacity: 0.8,
   },
 });
