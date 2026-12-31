@@ -3,6 +3,7 @@ import {
   View, Text, StyleSheet, TouchableOpacity, ScrollView, Linking, ImageBackground,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-icons';
 import AppText from '../components/AppText';
 import Glyph from '../components/Glyph';
 import { COLORS, MAX_WIDTH, RADIUS, SPACING } from '../constants/theme';
@@ -14,55 +15,61 @@ const CONTACTS = [
     id:         'phone',
     label:      'ስልክ',
     value:      '0979 649 002',
-    color:      '#5FBF8C',
+    color:      '#4CAF50',
     action:     () => Linking.openURL('tel:0979649002'),
     actionLabel:'ደውል',
-    icon: '📞',
+    iconSet:    'mci',
+    icon:       'phone',
   },
   {
     id:         'location',
     label:      'አድራሻ',
     value:      'ደብረ ማርቆስ፣ ጉዱ ካሳ 3ኛ ፎቅ',
-    color:      '#B9A6F0',
+    color:      '#E53935',
     action:     () => Linking.openURL('https://maps.google.com/?q=Gudu+Kassa+Shopping+Mall+Debre+Markos+Ethiopia'),
     actionLabel:'ካርታ',
-    icon: '📍',
+    iconSet:    'mci',
+    icon:       'map-marker',
   },
   {
     id:         'telegram',
     label:      'Telegram',
     value:      'ቡድናችን ይቀላቀሉ',
-    color:      '#6FB8E8',
+    color:      '#29B6F6',
     action:     () => Linking.openURL('https://t.me/+fiN9c_bB-MA4Njk0'),
     actionLabel:'ይቀላቀሉ',
-    icon: '✈️',
+    iconSet:    'fa5',
+    icon:       'telegram-plane',
   },
   {
     id:         'tiktok',
     label:      'TikTok',
     value:      '@zenabegena821',
-    color:      '#F6F0E4',
+    color:      '#010101',
     action:     () => Linking.openURL('https://www.tiktok.com/@zenabegena821'),
     actionLabel:'ይጎብኙ',
-    icon: '🎬',
+    iconSet:    'fa5',
+    icon:       'tiktok',
   },
   {
     id:         'website',
     label:      'ድህረ ገጽ',
     value:      'zenabegena12.netlify.app',
-    color:      '#6FD3C0',
+    color:      '#26C6DA',
     action:     () => Linking.openURL('https://zenabegena12.netlify.app/'),
     actionLabel:'ይጎብኙ',
-    icon: '🌐',
+    iconSet:    'mci',
+    icon:       'web',
   },
   {
     id:         'youtube',
     label:      'YouTube',
     value:      'ቻናላችን ይጎብኙ',
-    color:      '#E88B85',
+    color:      '#F44336',
     action:     () => Linking.openURL('https://youtube.com/@zenabegena63?si=bqUURegX9w7kNvR7'),
     actionLabel:'ይጎብኙ',
-    icon: '▶️',
+    iconSet:    'mci',
+    icon:       'youtube',
   },
 ];
 
@@ -102,8 +109,11 @@ export default function ContactScreen() {
               onPress={c.action}
               activeOpacity={0.85}
             >
-              <View style={[styles.iconWrap, { backgroundColor: c.color + '1F', borderColor: c.color + '40' }]}>
-                <AppText style={styles.iconEmoji}>{c.icon}</AppText>
+              <View style={[styles.iconWrap, { backgroundColor: c.color }]}>
+                {c.iconSet === 'fa5'
+                  ? <FontAwesome5 name={c.icon} size={22} color="#fff" />
+                  : <MaterialCommunityIcons name={c.icon} size={24} color="#fff" />
+                }
               </View>
 
               <View style={styles.cardBody}>
@@ -156,8 +166,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface, borderRadius: RADIUS.lg,
     borderWidth: 1, borderColor: COLORS.border, padding: SPACING.md,
   },
-  iconWrap:  { width: 46, height: 46, borderRadius: RADIUS.md, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-  iconEmoji: { fontSize: 18, lineHeight: 24 },
+  iconWrap:  { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
   cardBody:  { flex: 1 },
   cardLabel: { fontSize: 15, fontWeight: '800', color: COLORS.textPrimary, marginBottom: 3 },
   cardValue: { fontSize: 12, color: COLORS.textSecondary },

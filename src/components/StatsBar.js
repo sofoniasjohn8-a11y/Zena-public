@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import AppText from './AppText';
-import { COLORS, RADIUS, SPACING, SHADOW } from '../constants/theme';
+import { COLORS, RADIUS, SPACING } from '../constants/theme';
 
 /** Overlapping stat strip: big gold value, small caption. */
 export default function StatsBar({ items, style }) {
@@ -38,7 +38,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
     paddingVertical: SPACING.lg,
-    ...SHADOW.card,
   },
   cell:     { flex: 1, alignItems: 'center', paddingHorizontal: 2 },
   divider:  { width: StyleSheet.hairlineWidth, backgroundColor: COLORS.goldLine, marginVertical: 4 },

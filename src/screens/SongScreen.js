@@ -15,7 +15,7 @@ import SongDetailModal from '../components/SongDetailModal';
 import { COLORS, MAX_WIDTH, RADIUS, SPACING } from '../constants/theme';
 import { ALL_SONGS, ALL_FILTER } from '../data/songLibrary';
 
-export default function SongScreen({ navigation }) {
+export default function SongScreen() {
   const [level,      setLevel]      = useState(null);
   const [filterCat,  setFilterCat]  = useState(ALL_FILTER);
   const [query,      setQuery]      = useState('');
@@ -55,11 +55,13 @@ export default function SongScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <LevelPickerModal
-        visible={!level}
-        onSelect={l => { setLevel(l); setFilterCat(ALL_FILTER); setQuery(''); }}
-        onDismiss={() => navigation.goBack()}
-      />
+      {/* Level picker renders inline — no Modal — so the tab bar stays visible */}
+      {!level && (
+        <LevelPickerModal
+          visible={!level}
+          onSelect={l => { setLevel(l); setFilterCat(ALL_FILTER); setQuery(''); }}
+        />
+      )}
 
       {level && (
         <View style={styles.column}>

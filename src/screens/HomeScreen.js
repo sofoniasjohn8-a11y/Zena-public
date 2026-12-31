@@ -1,10 +1,9 @@
 import React from 'react';
 import {
-  View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, StatusBar,
+  View, Text, StyleSheet, ScrollView, Image, StatusBar,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import AppText from '../components/AppText';
-import Glyph from '../components/Glyph';
 import SectionHeader from '../components/SectionHeader';
 import StatsBar from '../components/StatsBar';
 import InstrumentCard from '../components/InstrumentCard';
@@ -22,10 +21,10 @@ const INSTRUMENT_IMAGES = {
 };
 
 const INSTRUMENTS = [
-  { name: 'በገና',  desc: 'ጥንታዊ መንፈሳዊ ዜማ' },
-  { name: 'ክራር',  desc: 'ሕዝባዊ ባህላዊ ዜማ' },
-  { name: 'ዋሽንት', desc: 'ንፋሳዊ ዜማ መሳሪያ' },
-  { name: 'መሰንቆ', desc: 'ቀስቃሽ ባህላዊ ዜማ' },
+  { name: 'በገና',  desc: 'ጥንታዊ መንፈሳዊ ዜማ', bgColor: '#F5ECD7' },
+  { name: 'ክራር',  desc: 'ሕዝባዊ ባህላዊ ዜማ',  bgColor: '#EDE0C8' },
+  { name: 'ዋሽንት', desc: 'ንፋሳዊ ዜማ መሳሪያ',  bgColor: '#D4B896' },
+  { name: 'መሰንቆ', desc: 'ቀስቃሽ ባህላዊ ዜማ', bgColor: '#F0E6D0' },
 ];
 
 const FACTS = [
@@ -39,8 +38,7 @@ const TOTAL_SONGS    = ALL_SONGS.length;
 const BEGINNER_COUNT = countByLevel(LEVELS.BEGINNER);
 const ADVANCE_COUNT  = countByLevel(LEVELS.ADVANCED);
 
-export default function HomeScreen({ navigation }) {
-  const openSongs = () => navigation.navigate('SongsTab');
+export default function HomeScreen() {
 
   return (
     <ScrollView
@@ -84,6 +82,7 @@ export default function HomeScreen({ navigation }) {
           ]}
         />
 
+
         {/* ══ ABOUT ══ */}
         <View style={styles.about}>
           <AppText style={styles.eyebrow}>ስለ እኛ</AppText>
@@ -115,7 +114,6 @@ export default function HomeScreen({ navigation }) {
           <SectionHeader
             eyebrow="ስልጠናዎች"
             title="የ4ቱ የዜማ ስልጠናዎች"
-            action={{ label: 'ዝማሬዎች ›', onPress: openSongs }}
           />
           <View style={styles.grid}>
             {INSTRUMENTS.map(item => (
@@ -124,26 +122,13 @@ export default function HomeScreen({ navigation }) {
                 name={item.name}
                 desc={item.desc}
                 image={INSTRUMENT_IMAGES[item.name]}
-                onPress={openSongs}
+                bgColor={item.bgColor}
               />
             ))}
           </View>
         </View>
 
-        {/* ══ CTA ══ */}
-        <TouchableOpacity style={styles.cta} onPress={openSongs} activeOpacity={0.85}>
-          <LinearGradient
-            colors={GRADIENTS.gold}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.ctaGrad}
-          >
-            <Glyph size={15} color={COLORS.background}>♪</Glyph>
-            <AppText style={styles.ctaTxt}>ዝማሬዎችን ይመልከቱ</AppText>
-            <Glyph size={15} color={COLORS.background}>→</Glyph>
-          </LinearGradient>
-        </TouchableOpacity>
-
+        {/* ══ FOOTER ══ */}
         <View style={styles.footer}>
           <View style={styles.footerLine} />
           <AppText style={styles.footerTxt}>ዜና በገና</AppText>
@@ -160,7 +145,7 @@ const styles = StyleSheet.create({
   column:    { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
 
   // Hero
-  hero:          { height: 380, justifyContent: 'flex-end', backgroundColor: COLORS.surface },
+  hero:          { height: 380, justifyContent: 'flex-end', backgroundColor: COLORS.surface, overflow: 'hidden', zIndex: 0 },
   heroBody:      { paddingHorizontal: SPACING.xl, paddingBottom: SPACING.huge },
   heroEyebrow:   {
     fontSize: 11, fontWeight: '700', color: COLORS.gold,
@@ -176,7 +161,7 @@ const styles = StyleSheet.create({
   heroSub:       { fontSize: 13, color: COLORS.textSecondary, lineHeight: 22 },
 
   // Stats
-  stats: { marginTop: -SPACING.xxl },
+  stats: { marginTop: SPACING.xl, marginBottom: SPACING.sm },
 
   // About
   about:      {
@@ -206,12 +191,7 @@ const styles = StyleSheet.create({
 
   // Instruments
   section: { marginTop: SPACING.xxl, paddingHorizontal: SPACING.xl },
-  grid:    { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: SPACING.md, marginTop: SPACING.lg },
-
-  // CTA
-  cta:     { marginHorizontal: SPACING.xl, marginTop: SPACING.xxl, borderRadius: RADIUS.pill, overflow: 'hidden' },
-  ctaGrad: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: SPACING.sm, paddingVertical: SPACING.lg },
-  ctaTxt:  { fontSize: 15, fontWeight: '800', color: COLORS.background, letterSpacing: 0.4 },
+  grid:    { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: SPACING.xl, marginTop: SPACING.lg },
 
   // Footer
   footer:     { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, marginHorizontal: SPACING.xl, marginTop: SPACING.xxl },

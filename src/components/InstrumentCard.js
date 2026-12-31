@@ -1,45 +1,58 @@
 import React from 'react';
-import { View, Image, StyleSheet, TouchableOpacity } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { View, Image, StyleSheet } from 'react-native';
 import AppText from './AppText';
-import Glyph from './Glyph';
-import { COLORS, GRADIENTS, RADIUS, SPACING } from '../constants/theme';
+import { COLORS, RADIUS, SPACING } from '../constants/theme';
 
-/** Photo tile for one instrument, with a scrim so the label stays readable. */
-export default function InstrumentCard({ name, desc, image, onPress }) {
+/**
+ * Instrument tile — image on top with an arched top border radius,
+ * name and description sitting below the image on a plain background.
+ */
+export default function InstrumentCard({ name, desc, image, bgColor }) {
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.85}>
-      <Image source={image} style={StyleSheet.absoluteFill} resizeMode="cover" />
-      <LinearGradient colors={GRADIENTS.cardScrim} locations={[0, 0.62, 1]} style={StyleSheet.absoluteFill} />
-      <View style={styles.body}>
+    <View style={styles.card}>
+      <View style={[styles.imageWrap, bgColor ? { backgroundColor: bgColor } : null]}>
+        <Image source={image} style={styles.image} resizeMode="contain" />
+      </View>
+      <View style={styles.info}>
         <AppText style={styles.name}>{name}</AppText>
         <AppText style={styles.desc} numberOfLines={1}>{desc}</AppText>
       </View>
-      <View style={styles.arrow}>
-        <Glyph size={12} color={COLORS.background} style={styles.arrowTxt}>→</Glyph>
-      </View>
-    </TouchableOpacity>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
     width: '48%',
-    height: 158,
+  },
+  imageWrap: {
+    width: '100%',
+    height: 170,
     borderRadius: RADIUS.lg,
+    // arched top: large radius on top corners, square on bottom
+    borderTopLeftRadius: 999,
+    borderTopRightRadius: 999,
+    borderBottomLeftRadius: RADIUS.lg,
+    borderBottomRightRadius: RADIUS.lg,
     overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.surface,
+    backgroundColor: COLORS.surfaceAlt,
   },
-  body:     { position: 'absolute', left: SPACING.md, right: SPACING.md, bottom: SPACING.md },
-  name:     { fontSize: 18, fontWeight: 'bold', color: COLORS.textPrimary, marginBottom: 2 },
-  desc:     { fontSize: 12, color: COLORS.textSecondary },
-  arrow:    {
-    position: 'absolute', top: SPACING.md, right: SPACING.md,
-    width: 24, height: 24, borderRadius: 12,
-    alignItems: 'center', justifyContent: 'center',
-    backgroundColor: COLORS.gold,
+  image: {
+    width: '100%',
+    height: '100%',
   },
-  arrowTxt: { fontWeight: '700' },
+  info: {
+    paddingTop: SPACING.sm,
+    paddingHorizontal: 2,
+  },
+  name: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: COLORS.textPrimary,
+    marginBottom: 2,
+  },
+  desc: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
+  },
 });

@@ -1,13 +1,12 @@
 import React from 'react';
-import { View, StyleSheet, TouchableOpacity, Modal, ScrollView } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ScrollView, Text } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AppText from './AppText';
-import Glyph from './Glyph';
 import { COLORS, RADIUS, SPACING } from '../constants/theme';
 import { LEVELS, countByLevel } from '../data/songLibrary';
 
-const CATS = ['ሰላምታ', 'ትዝታ', 'ቸርነት', 'በተማሪዎች የሚሰራ'];
+const CATS = ['ሰላምታ', 'ትዝታ', 'ቸርነት', 'አምባሰል', 'ባቲ', 'ንዑስ ዋኔን', 'ግርፍ', 'በተማሪዎች የሚሰራ'];
 
 function LevelCard({ level, index, count, accent, onPress }) {
   return (
@@ -32,7 +31,7 @@ function LevelCard({ level, index, count, accent, onPress }) {
           <AppText style={styles.cardSub}>{count} ዝማሬ</AppText>
         </View>
         <View style={[styles.cardArrow, { backgroundColor: accent }]}>
-          <Glyph size={15} color={COLORS.background}>→</Glyph>
+          <Text style={styles.arrowTxt}>→</Text>
         </View>
       </View>
 
@@ -49,20 +48,21 @@ function LevelCard({ level, index, count, accent, onPress }) {
   );
 }
 
-/** Level chooser shown before the song library opens. */
-export default function LevelPickerModal({ visible, onSelect, onDismiss }) {
+/** Level chooser — renders inline so the tab bar remains visible. */
+export default function LevelPickerModal({ visible, onSelect }) {
   const insets = useSafeAreaInsets();
 
+  if (!visible) return null;
+
   return (
-    <Modal visible={visible} transparent animationType="slide" statusBarTranslucent onRequestClose={onDismiss}>
-      <LinearGradient colors={['#1A1510', COLORS.background]} style={styles.screen}>
-        <ScrollView
-          contentContainerStyle={{ paddingTop: insets.top + SPACING.huge, paddingBottom: insets.bottom + SPACING.xl }}
-          showsVerticalScrollIndicator={false}
-        >
+    <LinearGradient colors={['#1A1510', COLORS.background]} style={styles.screen}>
+      <ScrollView
+        contentContainerStyle={{ paddingTop: insets.top + SPACING.huge, paddingBottom: SPACING.xl }}
+        showsVerticalScrollIndicator={false}
+      >
           <View style={styles.ornament}>
             <View style={styles.ornamentLine} />
-            <Glyph size={22} color={COLORS.gold}>♪</Glyph>
+            <Text style={styles.ornamentNote}>♪</Text>
             <View style={styles.ornamentLine} />
           </View>
 
@@ -87,13 +87,9 @@ export default function LevelPickerModal({ visible, onSelect, onDismiss }) {
             />
           </View>
 
-          <TouchableOpacity style={styles.cancelBtn} onPress={onDismiss} activeOpacity={0.8}>
-            <Glyph size={14} color={COLORS.textSecondary}>←</Glyph>
-            <AppText style={styles.cancelTxt}>ተመለስ</AppText>
-          </TouchableOpacity>
+
         </ScrollView>
-      </LinearGradient>
-    </Modal>
+    </LinearGradient>
   );
 }
 
@@ -130,6 +126,9 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: COLORS.border, backgroundColor: COLORS.surfaceAlt,
   },
   pillTxt:     { fontSize: 11, color: COLORS.textSecondary, fontWeight: '600' },
+
+  ornamentNote:{ fontSize: 22, color: COLORS.gold },
+  arrowTxt:    { fontSize: 15, color: COLORS.background, fontWeight: '700' },
 
   cancelBtn:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: SPACING.sm, marginTop: SPACING.xxl, paddingVertical: SPACING.md },
   cancelTxt:   { fontSize: 14, color: COLORS.textSecondary, fontWeight: '600' },

@@ -1,16 +1,18 @@
 import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import AppText from './AppText';
 import { COLORS, RADIUS, SPACING, SHADOW } from '../constants/theme';
 
 const TABS = [
-  { name: 'HomeTab',    label: 'ዋና ገጽ',   icon: '🏠' },
-  { name: 'SongsTab',   label: 'ዝማሬዎች',  icon: '🎵' },
-  { name: 'ContactTab', label: 'ያግኙን',    icon: '📬' },
+  { name: 'HomeTab',    label: 'ዋና ገጽ',  icon: 'home',         iconActive: 'home' },
+  { name: 'SongsTab',   label: 'ዝማሬዎች', icon: 'music-note',   iconActive: 'music-note' },
+  { name: 'ContactTab', label: 'ያግኙን',   icon: 'phone-outline', iconActive: 'phone' },
 ];
 
-/** Floating pill tab bar in the app's ink-and-gold palette. */
+/** Floating pill tab bar — active tab gets a gold pill behind the icon only,
+ *  with no hard rectangle: the pill is wide enough to feel like a soft highlight. */
 export default function TabBar({ state, navigation }) {
   const insets = useSafeAreaInsets();
 
@@ -26,14 +28,24 @@ export default function TabBar({ state, navigation }) {
               key={route.key}
               style={styles.tab}
               onPress={() => navigation.navigate(route.name)}
-              activeOpacity={0.8}
+              activeOpacity={0.75}
             >
-              <View style={[styles.iconWrap, focused && styles.iconWrapActive]}>
-                <AppText style={styles.icon}>{tab.icon}</AppText>
+              {/* Icon with soft gold background pill when active */}
+              <View style={[styles.iconPill, focused && styles.iconPillActive]}>
+                <MaterialCommunityIcons
+                  name={focused ? tab.iconActive : tab.icon}
+                  size={22}
+                  color={focused ? COLORS.gold : COLORS.navInactive}
+                />
               </View>
-              <AppText style={[styles.label, { color: focused ? COLORS.gold : COLORS.navInactive }]}>
+
+              {/* Label */}
+              <AppText style={[styles.label, focused && styles.labelActive]}>
                 {tab.label}
               </AppText>
+
+              {/* Gold dot indicator under active tab */}
+              <View style={[styles.dot, focused && styles.dotActive]} />
             </TouchableOpacity>
           );
         })}
@@ -59,9 +71,46 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.sm,
     ...SHADOW.card,
   },
-  tab:            { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3, paddingVertical: 4 },
-  iconWrap:       { minWidth: 40, height: 26, borderRadius: RADIUS.pill, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10 },
-  iconWrapActive: { backgroundColor: COLORS.goldSoft, borderWidth: 1, borderColor: COLORS.borderStrong },
-  icon:           { fontSize: 15, lineHeight: 20 },
-  label:          { fontSize: 11, fontWeight: '700', letterSpacing: 0.3 },
+  tab: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 3,
+    paddingVertical: 4,
+  },
+
+  /* Soft rounded pill behind the icon — only visible when active */
+  iconPill: {
+    width: 48,
+    height: 34,
+    borderRadius: RADIUS.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  iconPillActive: {
+    backgroundColor: COLORS.goldSoft,
+  },
+
+  label: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: COLORS.navInactive,
+    letterSpacing: 0.2,
+  },
+  labelActive: {
+    color: COLORS.gold,
+    fontWeight: '800',
+  },
+
+  /* Small dot under the active tab label */
+  dot: {
+    width: 4,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: 'transparent',
+    marginTop: 1,
+  },
+  dotActive: {
+    backgroundColor: COLORS.gold,
+  },
 });
