@@ -67,6 +67,9 @@ const CATEGORY_TINTS = {
   'አምባሰል ቅኝት':   TONE.bronze,
   'ግርፍ':           TONE.sand,
   'በተማሪዎች የሚሰራ': TONE.sand,
+  'አምባሰል':         TONE.gold,
+  'ባቲ':            TONE.bronze,
+  'ንዑስ ዋኔን':      TONE.bronze,
 };
 
 const DEFAULT_TINT = TONE.gold;
