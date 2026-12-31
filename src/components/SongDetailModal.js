@@ -161,7 +161,23 @@ export default function SongDetailModal({ song, onClose }) {
                 </View>
               ) : null}
 
-              {song.qegnet && song.lyrics ? (
+              {song.number ? (
+                <>
+                  <View style={styles.ornament}>
+                    <View style={styles.ornamentLine} />
+                    <View style={styles.ornamentDiamond} />
+                    <View style={styles.ornamentLine} />
+                  </View>
+                  <View style={styles.block}>
+                    <AppText style={styles.blockLabel}>ቁጥር</AppText>
+                    <View style={styles.numberBox}>
+                      <Text style={styles.numberTxt}>{song.number}</Text>
+                    </View>
+                  </View>
+                </>
+              ) : null}
+
+              {(song.qegnet || song.number) && song.lyrics ? (
                 <View style={styles.ornament}>
                   <View style={styles.ornamentLine} />
                   <View style={styles.ornamentDiamond} />
@@ -239,6 +255,18 @@ const styles = StyleSheet.create({
   qegnetTxt: {
     fontFamily: 'Nyala', fontSize: 22, fontWeight: '700',
     color: COLORS.gold, lineHeight: 36, textAlign: 'center',
+  },
+  numberBox: {
+    backgroundColor: COLORS.surfaceAlt,
+    borderRadius: RADIUS.lg,
+    borderWidth: 1, borderColor: COLORS.border,
+    borderLeftWidth: 3, borderLeftColor: COLORS.goldDeep,
+    padding: SPACING.lg,
+  },
+  numberTxt: {
+    fontFamily: 'Nyala', fontSize: 18, fontWeight: '700',
+    color: COLORS.textSecondary, lineHeight: 32,
+    textAlign: 'center', letterSpacing: 1,
   },
   lyricsTxt: {
     fontFamily: 'Nyala', fontSize: 17, lineHeight: 36,

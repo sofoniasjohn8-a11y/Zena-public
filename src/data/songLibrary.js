@@ -24,6 +24,7 @@ function buildSongs() {
       category: s.scale   ?? 'ዝማሬ',
       level:    LEVELS.BEGINNER,
       qegnet:   (s.notation ?? []).join('\n'),
+      number:   (s.number  ?? []).join('\n'),
       lyrics:   (s.lyrics   ?? []).join('\n'),
     });
   }
@@ -37,6 +38,7 @@ function buildSongs() {
       category: s.scale   ?? 'ዝማሬ',
       level:    LEVELS.ADVANCED,
       qegnet:   (s.notation ?? []).join('\n'),
+      number:   (s.number  ?? []).join('\n'),
       lyrics:   (s.lyrics   ?? []).join('\n'),
     });
   }
