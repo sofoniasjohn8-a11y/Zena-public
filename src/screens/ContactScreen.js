@@ -1,8 +1,7 @@
 import React from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity, ScrollView, Linking, ImageBackground,
-} from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+} from 'react-native';import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-icons';
 import AppText from '../components/AppText';
 import Glyph from '../components/Glyph';
@@ -50,6 +49,7 @@ const CONTACTS = [
     actionLabel:'ይጎብኙ',
     iconSet:    'fa5',
     icon:       'tiktok',
+    pillColor:  '#F6F0E4',
   },
   {
     id:         'website',
@@ -73,7 +73,7 @@ const CONTACTS = [
   },
 ];
 
-export default function ContactScreen() {
+export default function ContactScreen({ navigation }) {
   return (
     <ScrollView
       style={styles.container}
@@ -121,13 +121,47 @@ export default function ContactScreen() {
                 <AppText style={styles.cardValue} numberOfLines={1}>{c.value}</AppText>
               </View>
 
-              <View style={[styles.actionPill, { borderColor: c.color + '55', backgroundColor: c.color + '14' }]}>
-                <AppText style={[styles.actionTxt, { color: c.color }]}>{c.actionLabel}</AppText>
-                <Glyph size={11} color={c.color}>→</Glyph>
+              <View style={[styles.actionPill, { borderColor: (c.pillColor ?? c.color) + '55', backgroundColor: (c.pillColor ?? c.color) + '14' }]}>
+                <AppText style={[styles.actionTxt, { color: c.pillColor ?? c.color }]}>{c.actionLabel}</AppText>
+                <Glyph size={11} color={c.pillColor ?? c.color}>→</Glyph>
               </View>
             </TouchableOpacity>
           ))}
         </View>
+
+        {/* ── About Developers card ── */}
+        <TouchableOpacity
+          style={styles.aboutCard}
+          onPress={() => navigation.navigate('AboutDevelopers')}
+          activeOpacity={0.85}
+        >
+          <LinearGradient
+            colors={['rgba(228,182,99,0.08)', 'rgba(228,182,99,0.03)']}
+            style={StyleSheet.absoluteFill}
+          />
+          <View style={styles.aboutTop}>
+            <View style={[styles.iconWrap, { backgroundColor: COLORS.gold }]}>
+              <MaterialCommunityIcons name="account-group" size={24} color="#fff" />
+            </View>
+            <View style={styles.cardBody}>
+              <View style={styles.aboutLabelRow}>
+                <AppText style={styles.cardLabel}>About the Developers</AppText>
+                <View style={styles.newBadge}>
+                  <AppText style={styles.newBadgeTxt}>New</AppText>
+                </View>
+              </View>
+              <AppText style={styles.cardValue}>Meet the team behind this application</AppText>
+            </View>
+          </View>
+          <View style={styles.aboutDivider} />
+          <View style={styles.aboutBottom}>
+            <AppText style={styles.aboutHint}>Learn about the people who created this app.</AppText>
+            <View style={[styles.actionPill, { borderColor: COLORS.borderStrong, backgroundColor: COLORS.goldSoft }]}>
+              <AppText style={[styles.actionTxt, { color: COLORS.gold }]}>Explore</AppText>
+              <Glyph size={11} color={COLORS.gold}>→</Glyph>
+            </View>
+          </View>
+        </TouchableOpacity>
 
         {/* ── Note ── */}
         <View style={styles.note}>
@@ -186,4 +220,22 @@ const styles = StyleSheet.create({
   },
   noteEmoji: { fontSize: 14, lineHeight: 20 },
   noteText: { flex: 1, fontSize: 13, color: COLORS.textSecondary, lineHeight: 22 },
+
+  // About Developers card
+  aboutCard: {
+    marginHorizontal: SPACING.xl, marginTop: SPACING.sm,
+    backgroundColor: COLORS.surface, borderRadius: RADIUS.xl,
+    borderWidth: 1, borderColor: COLORS.borderStrong,
+    overflow: 'hidden', padding: SPACING.lg,
+  },
+  aboutTop:      { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
+  aboutLabelRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm, flexWrap: 'wrap' },
+  aboutDivider:  { height: StyleSheet.hairlineWidth, backgroundColor: COLORS.goldLine, marginVertical: SPACING.md },
+  aboutBottom:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  aboutHint:     { flex: 1, fontSize: 12, color: COLORS.textSecondary, paddingRight: SPACING.md },
+  newBadge: {
+    paddingHorizontal: 7, paddingVertical: 2,
+    borderRadius: RADIUS.pill, backgroundColor: COLORS.gold,
+  },
+  newBadgeTxt: { fontSize: 9, fontWeight: '900', color: COLORS.background },
 });
